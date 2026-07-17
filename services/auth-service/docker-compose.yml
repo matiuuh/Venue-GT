@@ -17,5 +17,19 @@ services:
       timeout: 5s
       retries: 5
 
+  auth-service:
+    build: .
+    container_name: auth-service
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/auth_service
+    ports:
+      - "4001:4001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   auth_service_pgdata:
